@@ -15,12 +15,76 @@
 
 .back-button {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
   border: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
   color: white;
-  padding: 10px 16px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 12px;
   border-radius: 999px;
   cursor: pointer;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.back-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: translateX(-120%);
+  transition: transform 220ms ease;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.4);
+  filter: brightness(1.05);
+}
+
+.back-button:hover::before,
+.back-button:focus-visible::before {
+  transform: translateX(120%);
+}
+
+.back-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px;
+  transition: transform 180ms ease;
+  margin: 0;
+}
+
+.back-button:hover .back-icon,
+.back-button:focus-visible .back-icon {
+  animation: home-bounce 650ms ease-in-out infinite alternate;
+}
+
+.back-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+@keyframes home-bounce {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-2px) scale(1.04);
+  }
 }
 
 .weather-card {

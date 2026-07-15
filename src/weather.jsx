@@ -252,7 +252,11 @@ export default function Weather({ onBack }) {
     <main className="weather-shell">
       <div className="header-row">
         <button type="button" className="back-button" onClick={onBack}>
-          ← Vissza a főoldalra
+          <span className="back-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 3.2 4 9.5V20a1 1 0 0 0 1 1h4.5v-5.2h5V21H19a1 1 0 0 0 1-1V9.5L12 3.2Z" />
+            </svg>
+          </span>
         </button>
         <h1>Időjárás</h1>
       </div>
